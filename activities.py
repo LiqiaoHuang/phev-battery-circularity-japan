@@ -82,7 +82,7 @@ def build_activities(tables, mapping=None, alternative='A0'):
 
 
 def replacement_activities(activities, tables, alternative):
-    """Apply the six A0-A5 counterfactuals defined in Table S8.
+    """Apply the six A0-A5 counterfactuals defined in Table S10.
 
     A0 uses existing vehicles without additional battery production. A1 and A2
     add NMC811 and LFP battery proxies, respectively. A3 and A4 are mixed cases.

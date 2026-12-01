@@ -14,11 +14,11 @@ python validate_model.py --flows results
 
 The commands run the base case and six intervention settings, save annual flows and activities to `results/`, and check mobility and storage balances. Omit `--case all` to run the base case alone. `material_balance.csv` tracks the original fleet. `run_metadata.json` records parameters and input hashes.
 
-BAU allocates each manufactured cohort to export (18%), domestic black mass preparation (25%) and domestic disposal (57%). The export shares of the full cohort are 10% for New Zealand, 4% for Mongolia, 3% for Australia and 1% for Kenya. Modelled recovery yields are 24.5 kg NiSO₄, 3.10 kg CoSO₄ and 7.4 kg Li₂CO₃ per pack (Supplementary Note 1 and Tables S1–S2).
+BAU allocates each manufactured cohort to export (18%), domestic black mass preparation (25%) and domestic disposal (57%). The export shares of the full cohort are 10% for New Zealand, 4% for Mongolia, 3% for Australia and 1% for Kenya. Modelled recovery yields are 24.5 kg NiSO₄, 3.10 kg CoSO₄ and 7.4 kg Li₂CO₃ per pack (Supplementary Note 1 and Tables S1–S2). Table S3 lists the inputs and outputs per pack or module. Table S4 reports cumulative fleet activities for the main comparison (A0).
 
 ### Replacement mobility
 
-The default activity tables use existing used vehicles (A0). To calculate another case in Supplementary Table S8, generate a separate set of activity tables and pass its directory to the impact command with `--flows`.
+The default activity tables use existing used vehicles (A0). To calculate another case in Supplementary Table S10, generate a separate set of activity tables and pass its directory to the impact command with `--flows`.
 
 ```bash
 python activities.py --flows results --alternative A4 --output results/A4
@@ -30,7 +30,7 @@ A1 uses new NMC811 batteries, A2 uses new LFP modules, A3 splits existing vehicl
 
 Supply characterised factors with columns `factor_key,activity_unit,indicator,factor`. For environmental factors, use the `component` and `environmental_unit` fields from `data/activity_mapping.csv`. For social factors, use `social_factor_key` and `social_unit`. Each nonzero activity requires all indicators in the corresponding indicator CSV under `data/`.
 
-The main analysis credits avoided primary salt production and excludes a separate primary make-up charge for lost overseas recovery (Supplementary Table S9). Factor values are per reference unit before applying activity multipliers or credit signs. Environmental factors use ReCiPe 2016 Midpoint (H) without long-term emissions. Social factors use medium risk hours (mrh) and include the fuel-trade adjustment in Supplementary Note 4.
+The main analysis credits avoided primary salt production and excludes a separate primary make-up charge for lost overseas recovery (Supplementary Table S11). Factor values are per reference unit before applying activity multipliers or credit signs. Environmental factors use ReCiPe 2016 Midpoint (H) without long-term emissions. Social factors use medium risk hours (mrh) and include the fuel-trade adjustment in Supplementary Note 4.
 
 ```bash
 python impact_calculation.py --assessment social --factors PATH_TO_SOCIAL_FACTORS.csv
@@ -40,7 +40,7 @@ The command reports component totals, changes by indicator and the sum over 91 r
 
 ### Electricity pathways
 
-Download the AR6 v1.1 ISO3 and R10 CSVs from the [AR6 Scenario Explorer](https://data.ece.iiasa.ac.at/ar6/) and the Japanese pathways from [JMIP2](https://doi.org/10.5281/zenodo.8383675). Supplementary Note 3 and Table S4 list the selected pathways.
+Download the AR6 v1.1 ISO3 and R10 CSVs from the [AR6 Scenario Explorer](https://data.ece.iiasa.ac.at/ar6/) and the Japanese pathways from [JMIP2](https://doi.org/10.5281/zenodo.8383675). Supplementary Note 3 and Table S6 list the selected pathways.
 
 ```bash
 python electricity.py --source-dir PATH_TO_AR6_DIRECTORY \
@@ -59,7 +59,7 @@ Technology factors use `technology,indicator,factor_per_kwh`. Add the ISO3 `coun
 
 ### Prospective background sensitivity
 
-[`premise_replay.py`](docs/premise.md) calculates the three REMIND SSP2 pathways with identifiable Japanese electricity purchases fixed to JMIP2. Results are reported in Supplementary Note 5, Tables S17–S18 and Supplementary Data S1.
+[`premise_replay.py`](docs/premise.md) calculates the three REMIND SSP2 pathways with identifiable Japanese electricity purchases fixed to JMIP2. Results are reported in Supplementary Note 5, Tables S21–S22 and Supplementary Data S1.
 
 ## Data and licence
 
