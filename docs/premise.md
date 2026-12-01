@@ -6,7 +6,7 @@ This analysis compares REMIND SSP2 NPi, PkBudg1000 and PkBudg650 for A0–A5 ove
 python premise_replay.py --inputs PATH_TO_PREPARED_INPUTS --output results/premise.csv
 ```
 
-The output gives 324 comparisons, each relative to its own BAU total. Climate change uses IPCC 2021 GWP100 excluding biogenic CO₂. The other indicators use ReCiPe 2016 Midpoint (H). See Supplementary Note 5, Tables S17–S18 and Supplementary Data S1.
+The output gives 324 comparisons, each relative to its own BAU total. Climate change uses IPCC 2021 GWP100 excluding biogenic CO₂. The other indicators use ReCiPe 2016 Midpoint (H). See Supplementary Note 5, Tables S21–S22 and Supplementary Data S1.
 
 ## Inputs
 
